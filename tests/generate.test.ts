@@ -28,6 +28,9 @@ afterAll(async () => {
   await remove(TEST_OUTPUT);
 }, TIMEOUT);
 
+// Generation must not download agent skills: the combinations only check their rendering.
+process.env.SKIP_AGENT_SKILLS = "true";
+
 const it = vitestIt.extend<{
   supportedOptions: string[];
   unsupportedOptions: string[];

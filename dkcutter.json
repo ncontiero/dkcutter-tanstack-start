@@ -198,6 +198,94 @@
     "disabled": "{{ dkcutter.pkgManager != 'bun' }}",
     "promptMessage": "{{ colors.cyan('Bun') }} detected. Use it as the {{ colors.yellow('Server Runtime') }} for {{ colors.blue(projectName) }}?"
   },
+  "agentSkills": {
+    "value": "none",
+    "choices": [
+      {
+        "title": "Better Auth",
+        "value": "betterAuth",
+        "description": "Best practices and email & password authentication",
+        "disabled": "{{ not (authProvider == 'betterAuth') }}",
+        "helpTextForDisabled": "Requires Better Auth",
+        "selected": "{{ authProvider == 'betterAuth' }}"
+      },
+      {
+        "title": "Clerk",
+        "value": "clerk",
+        "description": "Clerk patterns for TanStack Start",
+        "disabled": "{{ not (authProvider == 'clerk') }}",
+        "helpTextForDisabled": "Requires Clerk",
+        "selected": "{{ authProvider == 'clerk' }}"
+      },
+      {
+        "title": "Prisma",
+        "value": "prisma",
+        "description": "Prisma Client API and CLI",
+        "disabled": "{{ not (orm == 'prisma') }}",
+        "helpTextForDisabled": "Requires Prisma",
+        "selected": "{{ orm == 'prisma' }}"
+      },
+      {
+        "title": "shadcn/ui",
+        "value": "shadcn",
+        "description": "Components, CLI and registry",
+        "disabled": "{{ not ('shadcn' in additionalTools) }}",
+        "helpTextForDisabled": "Requires Shadcn",
+        "selected": "{{ 'shadcn' in additionalTools }}"
+      },
+      {
+        "title": "Sentry",
+        "value": "sentry",
+        "description": "Instrumentation (errors, tracing, logs)",
+        "disabled": "{{ not ('sentry' in additionalTools) }}",
+        "helpTextForDisabled": "Requires Sentry",
+        "selected": "{{ 'sentry' in additionalTools }}"
+      },
+      {
+        "title": "Trigger.dev",
+        "value": "triggerDev",
+        "description": "Writing and triggering tasks",
+        "disabled": "{{ not ('triggerDev' in additionalTools) }}",
+        "helpTextForDisabled": "Requires Trigger.dev",
+        "selected": "{{ 'triggerDev' in additionalTools }}"
+      },
+      {
+        "title": "Cloudflare Workers",
+        "value": "cloudflare",
+        "description": "Workers best practices and Wrangler",
+        "disabled": "{{ not (deployHost == 'cloudflare') }}",
+        "helpTextForDisabled": "Requires Cloudflare",
+        "selected": "{{ deployHost == 'cloudflare' }}"
+      },
+      {
+        "title": "React best practices",
+        "value": "reactBestPractices",
+        "description": "Performance and composition patterns (Vercel)"
+      },
+      {
+        "title": "Web design guidelines",
+        "value": "webDesignGuidelines",
+        "description": "UI and accessibility review (Vercel)"
+      },
+      {
+        "title": "Web quality",
+        "value": "webQuality",
+        "description": "Accessibility, Core Web Vitals and SEO audits"
+      },
+      {
+        "title": "Frontend design",
+        "value": "frontendDesign",
+        "description": "Distinctive, production-grade interfaces (Anthropic)"
+      },
+      {
+        "title": "Agent Browser",
+        "value": "agentBrowser",
+        "description": "Browser automation to test the app (requires the agent-browser CLI)"
+      }
+    ],
+    "choicesType": "multiselect",
+    "promptMessage": "Which {{ colors.blue('Agent Skills') }} would you like to install? (downloaded from each project's repository)"
+  },
   "installDependencies": {
     "value": true,
     "promptMessage": "Would you like to install the dependencies?"

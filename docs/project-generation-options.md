@@ -60,6 +60,10 @@ This page describes all the template options that will be prompted by the [DKCut
 
 - **Use Bun Runtime**: Indicates whether the project should use [Bun](https://bun.sh/) as the server runtime (only prompted if Bun is the chosen package manager).
 
+- **Agent Skills**: Indicates which [Agent Skills](https://agentskills.io) to install with the [`skills`](https://skills.sh) CLI after generation, in `.agents/skills/` (linked into `.claude/skills/`) and pinned in `skills-lock.json`. They're downloaded from each project's repository; a failed download only prints the command to run later.
+  - For the selected tools (each one is only available with its tool): Better Auth, Clerk, Prisma, shadcn/ui, Sentry, Trigger.dev, Cloudflare Workers.
+  - General: React best practices and Web design guidelines ([Vercel](https://github.com/vercel-labs/agent-skills)), Web quality ([accessibility, Core Web Vitals and SEO](https://github.com/addyosmani/web-quality-skills)), [Frontend design](https://github.com/anthropics/skills) and [Agent Browser](https://github.com/vercel-labs/agent-browser) (needs the `agent-browser` CLI installed globally).
+
 - **Install Dependencies**: Indicates whether the dependencies should be automatically installed right after project generation.
 
 - **Initialize Git**: Indicates whether a Git repository should be initialized with an initial commit.

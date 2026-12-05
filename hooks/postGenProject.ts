@@ -1,4 +1,5 @@
 import type {
+  AgentSkill,
   AuthProvider,
   AutomatedDepsUpdater,
   ContextProps,
@@ -9,10 +10,11 @@ import type {
 } from "./utils/types";
 import path from "node:path";
 import { getPackageInfo, logger, remove } from "dkcutter/utils";
+import { installAgentSkills, resolveAgentSkills } from "./helpers/agentSkills";
 import { initializeGit, stageAndCommit } from "./helpers/git";
 import { installDependencies } from "./helpers/installDependencies";
 import { logNextSteps } from "./helpers/logNextSteps";
-import { toBoolean } from "./utils/coerce";
+import { toBoolean, toList } from "./utils/coerce";
 import { appendToGitignore } from "./utils/files";
 import { getPkgManagerVersion } from "./utils/getPkgManagerVersion";
 import { setFlag } from "./utils/setFlag";
@@ -49,6 +51,7 @@ const CTX: ContextProps = {
   automatedDepsUpdater:
     "{{ dkcutter.automatedDepsUpdater }}" as AutomatedDepsUpdater,
   deployHost: "{{ dkcutter.deployHost }}" as DeployHost,
+  agentSkills: toList<AgentSkill>("{{ dkcutter.agentSkills }}"),
   useCloudflare: toBoolean("{{ dkcutter.useCloudflare }}"),
   useNetlify: toBoolean("{{ dkcutter.useNetlify }}"),
   // useNitro = deployHost in ["nitro", "vercel"]
@@ -442,6 +445,14 @@ async function main() {
   if (CTX.installDependencies) {
     await installDependencies(projectDir, CTX.pkgManager);
   }
+  // Before the initial commit, so the skills and `skills-lock.json` are part of it.
+  const agentSkills = resolveAgentSkills(CTX);
+  // The test suite renders the skills options without downloading them.
+  const skipAgentSkills = process.env.SKIP_AGENT_SKILLS === "true";
+  const failedSkillCommands =
+    agentSkills.length > 0 && !skipAgentSkills
+      ? await installAgentSkills(projectDir, CTX.pkgManager, agentSkills)
+      : [];
   if (CTX.initializeGit && hasGitInitialized) {
     await stageAndCommit(
       projectDir,
@@ -449,7 +460,10 @@ async function main() {
     );
   }
 
-  logNextSteps(CTX, hasGitInitialized);
+  logNextSteps(CTX, hasGitInitialized, {
+    failedSkillCommands,
+    usesAgentBrowser: agentSkills.includes("agentBrowser"),
+  });
 }
 
 main().catch((error) => {

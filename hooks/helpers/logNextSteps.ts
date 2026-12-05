@@ -2,7 +2,17 @@ import type { ContextProps } from "../utils/types";
 import * as p from "@clack/prompts";
 import { dim } from "ansis";
 
-export function logNextSteps(ctx: ContextProps, hasGitInitialized: boolean) {
+interface AgentSkillsStatus {
+  /** `skills add` commands that failed during generation. */
+  failedSkillCommands: string[];
+  usesAgentBrowser: boolean;
+}
+
+export function logNextSteps(
+  ctx: ContextProps,
+  hasGitInitialized: boolean,
+  { failedSkillCommands, usesAgentBrowser }: AgentSkillsStatus,
+) {
   const {
     projectSlug,
     installDependencies,
@@ -31,6 +41,11 @@ export function logNextSteps(ctx: ContextProps, hasGitInitialized: boolean) {
       `${pkgManager} run db:generate`,
       `${pkgManager} run db:migrate`,
     );
+  }
+  commands.push(...failedSkillCommands);
+  // The Agent Browser skill drives a global CLI, which downloads its own Chrome.
+  if (usesAgentBrowser) {
+    commands.push("npm i -g agent-browser && agent-browser install");
   }
   commands.push(`${pkgManager} run dev`);
 

@@ -41,6 +41,16 @@ export const SUPPORTED_COMBINATIONS = [
   { deployHost: "netlify", additionalTools: "sentry" },
   { authProvider: "betterAuth", formLibrary: "reactHookForm" },
   { formLibrary: "tanstackForm" },
+  {
+    orm: "prisma",
+    additionalTools: "shadcn",
+    agentSkills: "prisma,shadcn,reactBestPractices,agentBrowser",
+  },
+  {
+    authProvider: "betterAuth",
+    deployHost: "cloudflare",
+    agentSkills: "betterAuth,cloudflare,webQuality",
+  },
   { formLibrary: "tanstackForm", additionalTools: "shadcn" },
   { authProvider: "betterAuth", formLibrary: "tanstackForm" },
   {
@@ -103,6 +113,8 @@ export const UNSUPPORTED_COMBINATIONS = [
   { authProvider: "non" },
   { orm: "xpto" },
   { formLibrary: "xpto" },
+  // Clerk's skills need Clerk: the prompt disables them, and the CLI rejects them.
+  { agentSkills: "clerk" },
   { automatedDepsUpdater: "xpto" },
 ];
 

@@ -4,6 +4,19 @@ export type { PackageManager };
 export type AuthProvider = "none" | "clerk" | "betterAuth";
 export type Orm = "none" | "prisma" | "drizzle";
 export type FormLibrary = "none" | "reactHookForm" | "tanstackForm";
+export type AgentSkill =
+  | "betterAuth"
+  | "clerk"
+  | "prisma"
+  | "shadcn"
+  | "sentry"
+  | "triggerDev"
+  | "cloudflare"
+  | "reactBestPractices"
+  | "webDesignGuidelines"
+  | "webQuality"
+  | "frontendDesign"
+  | "agentBrowser";
 export type AutomatedDepsUpdater = "none" | "renovate" | "dependabot";
 export type DeployHost = "none" | "cloudflare" | "netlify" | "nitro" | "vercel";
 
@@ -36,6 +49,7 @@ export interface ContextProps {
   useDockerCompose: boolean;
   automatedDepsUpdater: AutomatedDepsUpdater;
   deployHost: DeployHost;
+  agentSkills: AgentSkill[];
   useCloudflare: boolean;
   useNetlify: boolean;
   useNitro: boolean;

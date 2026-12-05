@@ -42,6 +42,10 @@ Generation happens in three layers; changing or adding an option usually touches
 
 When adding a new tool/option: add the choice in `dkcutter.json`, a `use*` flag in `preGenProject.ts`, the flag in `CTX` + `ContextProps` (`hooks/utils/types.ts`), template files/deps/conditional blocks, pruning logic in `postGenProject.ts`, a combination in `tests/constants.ts` (`SUPPORTED_COMBINATIONS`), and docs (`README.md` flag table, `docs/project-generation-options.md`).
 
+## Agent skills
+
+The `agentSkills` option maps each choice to `skills` CLI sources in `hooks/helpers/agentSkills.ts` (`AGENT_SKILLS`). Skill names are the `name` in each `SKILL.md` frontmatter, which can differ from the folder name; a renamed or removed skill makes its install fail with a warning, so check the sources when updating. Library choices are `disabled` in `dkcutter.json` unless their tool is selected (the CLI then rejects them), and `resolveAgentSkills` filters them again. The generated `AGENTS.md` lists the same skills, so keep both in sync. The test suite sets `SKIP_AGENT_SKILLS=true` so generation doesn't download them.
+
 ## Tests
 
 `tests/generate.test.ts` runs `bun run generate` per combination with `--installDependencies false --initializeGit false -y`, asserts no unrendered `{{ dkcutter.* }}` remains in any file, and runs the generated project's `lint`. `UNSUPPORTED_COMBINATIONS` and `INVALID_SLUGS` must make generation exit with code 1. CI runs `check` plus tests on Ubuntu, Windows and macOS, so path handling in hooks must be cross-platform (`node:path`).
