@@ -19,7 +19,9 @@ export type AgentSkillContext = Pick<
   ContextProps,
   | "agentSkills"
   | "authProvider"
+  | "deployHost"
   | "useCloudflare"
+  | "useNetlify"
   | "usePrisma"
   | "useSentry"
   | "useShadcn"
@@ -84,6 +86,22 @@ export const AGENT_SKILLS: Record<AgentSkill, AgentSkillDefinition> = {
       },
     ],
     isAvailable: (ctx) => ctx.useCloudflare,
+  },
+  netlify: {
+    sources: [
+      {
+        source: "netlify/context-and-tools",
+        skills: ["netlify-frameworks", "netlify-deploy", "netlify-config"],
+      },
+    ],
+    isAvailable: (ctx) => ctx.useNetlify,
+  },
+  vercel: {
+    sources: [
+      { source: "vercel/vercel", skills: ["vercel-cli"] },
+      { source: "vercel-labs/agent-skills", skills: ["deploy-to-vercel"] },
+    ],
+    isAvailable: (ctx) => ctx.deployHost === "vercel",
   },
   reactBestPractices: {
     sources: [

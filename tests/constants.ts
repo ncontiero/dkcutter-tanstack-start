@@ -51,6 +51,11 @@ export const SUPPORTED_COMBINATIONS = [
     deployHost: "cloudflare",
     agentSkills: "betterAuth,cloudflare,webQuality",
   },
+  { deployHost: "netlify", agentSkills: "netlify" },
+  {
+    deployHost: "vercel",
+    agentSkills: "vercel,reactBestPractices,webDesignGuidelines",
+  },
   { formLibrary: "tanstackForm", additionalTools: "shadcn" },
   { authProvider: "betterAuth", formLibrary: "tanstackForm" },
   {
@@ -115,6 +120,7 @@ export const UNSUPPORTED_COMBINATIONS = [
   { formLibrary: "xpto" },
   // Clerk's skills need Clerk: the prompt disables them, and the CLI rejects them.
   { agentSkills: "clerk" },
+  { deployHost: "netlify", agentSkills: "vercel" },
   { automatedDepsUpdater: "xpto" },
 ];
 

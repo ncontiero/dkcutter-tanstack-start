@@ -258,6 +258,22 @@
         "selected": "{{ deployHost == 'cloudflare' }}"
       },
       {
+        "title": "Netlify",
+        "value": "netlify",
+        "description": "Framework setup, deploys and netlify.toml",
+        "disabled": "{{ not (deployHost == 'netlify') }}",
+        "helpTextForDisabled": "Requires Netlify",
+        "selected": "{{ deployHost == 'netlify' }}"
+      },
+      {
+        "title": "Vercel",
+        "value": "vercel",
+        "description": "Vercel CLI and deploys",
+        "disabled": "{{ not (deployHost == 'vercel') }}",
+        "helpTextForDisabled": "Requires Vercel",
+        "selected": "{{ deployHost == 'vercel' }}"
+      },
+      {
         "title": "React best practices",
         "value": "reactBestPractices",
         "description": "Performance and composition patterns (Vercel)"

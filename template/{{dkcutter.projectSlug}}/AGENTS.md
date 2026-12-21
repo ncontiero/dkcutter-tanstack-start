@@ -142,6 +142,8 @@ The package manager is **{{ pm }}**.
 {%- if 'sentry' in sk and dkcutter.useSentry %}{% set skillLines = (skillLines.push("`sentry-instrument`: Sentry"), skillLines) %}{% endif %}
 {%- if 'triggerDev' in sk and dkcutter.useTriggerDev %}{% set skillLines = (skillLines.push("`trigger-tasks`: Trigger.dev"), skillLines) %}{% endif %}
 {%- if 'cloudflare' in sk and dkcutter.useCloudflare %}{% set skillLines = (skillLines.push("`frameworks-on-cloudflare`, `workers-best-practices`, `wrangler`: Cloudflare Workers"), skillLines) %}{% endif %}
+{%- if 'netlify' in sk and dkcutter.useNetlify %}{% set skillLines = (skillLines.push("`netlify-frameworks`, `netlify-deploy`, `netlify-config`: Netlify"), skillLines) %}{% endif %}
+{%- if 'vercel' in sk and dkcutter.deployHost == "vercel" %}{% set skillLines = (skillLines.push("`vercel-cli`, `deploy-to-vercel`: Vercel"), skillLines) %}{% endif %}
 {%- if 'reactBestPractices' in sk %}{% set skillLines = (skillLines.push("`vercel-react-best-practices`, `vercel-composition-patterns`: React performance and composition"), skillLines) %}{% endif %}
 {%- if 'webDesignGuidelines' in sk %}{% set skillLines = (skillLines.push("`web-design-guidelines`: UI and accessibility review"), skillLines) %}{% endif %}
 {%- if 'webQuality' in sk %}{% set skillLines = (skillLines.push("`web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `seo`, `best-practices`: web quality audits"), skillLines) %}{% endif %}

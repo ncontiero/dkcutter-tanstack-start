@@ -9,6 +9,8 @@ import { toList } from "../hooks/utils/coerce";
 
 const ctx = (overrides: Partial<AgentSkillContext>): AgentSkillContext => ({
   authProvider: "none",
+  deployHost: "none",
+  useNetlify: false,
   usePrisma: false,
   useShadcn: false,
   useSentry: false,
@@ -34,6 +36,11 @@ describe("agent skills", () => {
         }),
       ),
     ).toEqual(["prisma", "webQuality"]);
+    expect(
+      resolveAgentSkills(
+        ctx({ deployHost: "vercel", agentSkills: ["netlify", "vercel"] }),
+      ),
+    ).toEqual(["vercel"]);
   });
 
   it("downloads each repository once", () => {

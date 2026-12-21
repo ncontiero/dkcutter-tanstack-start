@@ -12,6 +12,8 @@ export type AgentSkill =
   | "sentry"
   | "triggerDev"
   | "cloudflare"
+  | "netlify"
+  | "vercel"
   | "reactBestPractices"
   | "webDesignGuidelines"
   | "webQuality"
