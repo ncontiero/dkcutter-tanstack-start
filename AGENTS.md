@@ -1,51 +1,51 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents when working with code in this repository.
+A [DKCutter](https://dkcutter.ncontiero.com/) template (cookiecutter-style) that scaffolds TanStack Start apps. The product is the **generated project**: this repo holds its template, the generation hooks and the tests that generate it. Package manager: **Bun**.
 
-## What this repo is
+## Verifying a change
 
-A [DKCutter](https://dkcutter.ncontiero.com/) template (cookiecutter-style) that scaffolds TanStack Start apps. Users run `npx dkcutter@latest gh:ncontiero/dkcutter-tanstack-start` and answer prompts. This repo is **not** an app itself — it is the template plus generation hooks and tests that generate many option combinations.
+`bun run check` (lint + typecheck) covers only the root, `hooks/` and `tests/`. Files in `template/` aren't valid code until rendered, so only generating projects verifies them:
 
-Package manager is **Bun** (`packageManager: bun@…`).
+- `bun run test`: generates and lints every combination in `tests/constants.ts` (about 3 minutes). While iterating, filter by option: `bunx vitest run -t "authprovider-clerk"` (names are `key-value_key-value`, lowercased, commas as `_`).
+- `bun run test:typecheck`: also installs, typechecks and, for Better Auth, builds each project. Slow: filter it with `-t` too. It's the only check of the template's types, so run it for the combinations whose TypeScript you changed.
+- `bun run generate -o <existing folder> --orm prisma -y`: generates one project, to read the rendered output. Every key in `dkcutter.json` is a flag.
 
-## Commands
+A change is done when `check` passes and so do the tests of every combination it affects. CI runs both, with the tests on Ubuntu, Windows and macOS: build paths in hooks with `node:path`.
 
-```bash
-bun install
-bun run check              # lint + typecheck (what CI runs) — covers hooks/ and tests/ only
-bun run lint:fix
-bun run test               # vitest: generates every combination in tests/constants.ts and lints each
-bun run test:typecheck     # also installs deps, builds (betterAuth only) and typechecks each generated project — slow
-bun run test:strict-eslint # same as test but lint with --max-warnings 0
-bun run generate           # dkcutter . — generate a project interactively from the local template
-bun run generate -o /tmp/out --authProvider clerk --orm prisma -y   # non-interactive
-```
+Commits follow Conventional Commits, checked by commitlint.
 
-Run a subset of tests with vitest's name filter, e.g. `bunx vitest run -t "authprovider-clerk"` (test names are built from the combination: `key-value_key-value`, lowercased, commas → `_`). Generated test projects go to `.test/` and are removed after the run.
+## How generation works
 
-In the default `test` mode the generated projects have no `node_modules`: their `lint` resolves ESLint plugins/configs from the **root** `node_modules`. That's why the root `package.json` has devDependencies used only by the template's `eslint.config.js` (e.g. `@tanstack/eslint-plugin-query`, `@tailwindcss/typography`, `@inlang/paraglide-js`) — anything newly imported there must also be added to the root, pinned to the same version as in the template. The same goes for packages `@ncontiero/eslint-config` only _detects_ to enable rules (`react`, `@tanstack/react-router`, `tailwindcss`): without them at the root, the React rules are silently skipped in `test`. `test:typecheck` runs `git init` in each project before install/build; without it, Tailwind's automatic source detection inside the git-ignored `.test/` makes builds take minutes.
+1. **`dkcutter.json`** defines the prompts. Keys prefixed with `_` are computed values.
+2. **`hooks/preGenProject.ts`** derives the flags templates and hooks read, with `dkcutter.add(...)`. Two are broader than their names: `useNitro` is true for `nitro` and `vercel`, and `useDatabase` for both ORMs.
+3. **`template/{{dkcutter.projectSlug}}/`** is rendered with Nunjucks. It's a **superset**: `package.json` lists every dependency and script, and the files of every feature exist.
+4. **`hooks/postGenProject.ts`** prunes the superset inside the generated project. For each disabled feature it fills `REMOVE_DEPS`, `REMOVE_DEV_DEPS` and `FILES_TO_REMOVE`, and it deletes or composes `SCRIPTS` (Prisma, Sentry, Paraglide and Trigger.dev wrap `build`, `dev` or `postinstall`).
 
-Commits must follow Conventional Commits (commitlint runs on `commit-msg` and on PRs in CI).
+## Adding an option
 
-## Architecture
+An option is complete when each of these covers it:
 
-Generation happens in three layers; changing or adding an option usually touches all of them:
+1. `dkcutter.json`: the choice, `disabled` when it depends on another option.
+2. `hooks/preGenProject.ts`: its `use*` flag.
+3. `hooks/utils/types.ts` (`ContextProps`) and `CTX` in `hooks/postGenProject.ts`: the same flag.
+4. `template/`: files, dependencies and conditional blocks, including the generated `README.md` and `AGENTS.md`.
+5. `hooks/postGenProject.ts`: pruning when it's disabled.
+6. `tests/constants.ts`: a supported combination, and an unsupported one if the CLI must reject it.
+7. `README.md` (flag table) and `docs/project-generation-options.md`.
 
-1. **`dkcutter.json`** — prompt definitions (option names, choices, defaults, `disabled` conditions). Every key is also a CLI flag. Keys prefixed `_` are computed values (e.g. `_ciInstall`) available to templates. Documented for users in `README.md` and `docs/project-generation-options.md`.
+## Root dependencies the tests need
 
-2. **`template/{{dkcutter.projectSlug}}/`** — the generated project. Files are Nunjucks-rendered: use `{{ dkcutter.<key> }}` and `{% if dkcutter.<flag> %}` blocks. The template is a superset: `package.json` lists **all** possible deps/scripts and source files for all features exist; they are pruned afterward. ESLint/TS ignore `template/` at the root level (it isn't valid TS until rendered).
+`bun run test` doesn't install the generated projects, so their lint resolves packages from the **root** `node_modules`. Mirror in the root `devDependencies`, at the template's version:
 
-3. **`hooks/`** — TypeScript that runs during generation:
-   - `preGenProject.ts` defines derived boolean context flags via `dkcutter.add(...)` (e.g. `usePrisma`, `useShadcn`, `useCloudflare`, `useNitro` — note `useNitro` is true for both `nitro` and `vercel`, and `useDatabase` for both ORMs). These flags are what templates and `postGenProject.ts` consume.
-   - `postGenProject.ts` runs inside the generated project: reads the `CTX` (itself templated from `{{ dkcutter.* }}` strings), then for each disabled feature pushes to `REMOVE_DEPS` / `REMOVE_DEV_DEPS` / `FILES_TO_REMOVE` and deletes/composes scripts in `SCRIPTS` (e.g. Prisma/Sentry/Paraglide/Trigger.dev wrap `build`, `dev`, `postinstall`). It also removes lockfile config for unused package managers, sets `packageManager`, handles Better Auth secret placeholders in env files, then optionally installs deps and initializes git.
-   - `hooks/utils/` holds shared helpers (`updatePackageJson`, `setFlag`, `toBoolean`, etc.).
+- every package the template's `eslint.config.js` imports or loads;
+- the packages `@ncontiero/eslint-config` detects to enable rules (`react`, `@tanstack/react-router`, `tailwindcss`). Without them, `test` skips those rules silently.
 
-When adding a new tool/option: add the choice in `dkcutter.json`, a `use*` flag in `preGenProject.ts`, the flag in `CTX` + `ContextProps` (`hooks/utils/types.ts`), template files/deps/conditional blocks, pruning logic in `postGenProject.ts`, a combination in `tests/constants.ts` (`SUPPORTED_COMBINATIONS`), and docs (`README.md` flag table, `docs/project-generation-options.md`).
+## Agent skills option
 
-## Agent skills
+`AGENT_SKILLS` in `hooks/helpers/agentSkills.ts` maps each `agentSkills` choice to the repositories the `skills` CLI installs from.
 
-The `agentSkills` option maps each choice to `skills` CLI sources in `hooks/helpers/agentSkills.ts` (`AGENT_SKILLS`). Skill names are the `name` in each `SKILL.md` frontmatter, which can differ from the folder name; a renamed or removed skill makes its install fail with a warning, so check the sources when updating. Library choices are `disabled` in `dkcutter.json` unless their tool is selected (the CLI then rejects them), and `resolveAgentSkills` filters them again. The generated `AGENTS.md` lists the same skills, so keep both in sync. The test suite sets `SKIP_AGENT_SKILLS=true` so generation doesn't download them.
+- Use the `name` in the `SKILL.md` frontmatter, which can differ from its folder.
+- Point to a repository with the **built** skill. Some hold only its sources, and install a `SKILL.md` whose links are broken.
+- Include the sibling skills a skill links to.
 
-## Tests
-
-`tests/generate.test.ts` runs `bun run generate` per combination with `--installDependencies false --initializeGit false -y`, asserts no unrendered `{{ dkcutter.* }}` remains in any file, and runs the generated project's `lint`. `UNSUPPORTED_COMBINATIONS` and `INVALID_SLUGS` must make generation exit with code 1. CI runs `check` plus tests on Ubuntu, Windows and macOS, so path handling in hooks must be cross-platform (`node:path`).
+The tests set `SKIP_AGENT_SKILLS=true`, so they pass even if a skill was renamed or removed. Verify a changed choice by generating a project with it and checking that every skill is in `.agents/skills/` with the files it links to.
