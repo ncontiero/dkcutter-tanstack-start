@@ -1,11 +1,18 @@
 {
-  "version": 2,
   "skills": {
     "dkcutter": {
-      "source": "ncontiero/dkcutter",
-      "sourceType": "github",
+      "computedHash": "2ebfbe27be8c5046dbcd55afb891bb9bf30082d1827d9140243f2c10e2123784",
       "skillPath": "skills/dkcutter/SKILL.md",
-      "computedHash": "2ebfbe27be8c5046dbcd55afb891bb9bf30082d1827d9140243f2c10e2123784"
+      "source": "ncontiero/dkcutter",
+      "sourceType": "github"
+    },
+    "writing-for-agents": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
