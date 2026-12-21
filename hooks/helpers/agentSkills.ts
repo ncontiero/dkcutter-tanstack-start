@@ -60,8 +60,10 @@ export const AGENT_SKILLS: Record<AgentSkill, AgentSkillDefinition> = {
     isAvailable: (ctx) => ctx.useShadcn,
   },
   sentry: {
+    // `getsentry/sentry-for-ai` holds the skills' sources, without the references the
+    // build adds: install the built ones.
     sources: [
-      { source: "getsentry/sentry-for-ai", skills: ["sentry-instrument"] },
+      { source: "getsentry/agent-plugin", skills: ["sentry-instrument"] },
     ],
     isAvailable: (ctx) => ctx.useSentry,
   },
