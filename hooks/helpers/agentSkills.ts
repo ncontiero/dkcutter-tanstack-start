@@ -97,7 +97,15 @@ export const AGENT_SKILLS: Record<AgentSkill, AgentSkillDefinition> = {
     sources: [
       {
         source: "addyosmani/web-quality-skills",
-        skills: ["accessibility", "core-web-vitals", "seo"],
+        // The skills link to each other: install the whole set.
+        skills: [
+          "web-quality-audit",
+          "performance",
+          "core-web-vitals",
+          "accessibility",
+          "seo",
+          "best-practices",
+        ],
       },
     ],
   },

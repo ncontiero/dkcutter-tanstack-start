@@ -270,7 +270,7 @@
       {
         "title": "Web quality",
         "value": "webQuality",
-        "description": "Accessibility, Core Web Vitals and SEO audits"
+        "description": "Performance, accessibility, SEO and best practices audits"
       },
       {
         "title": "Frontend design",

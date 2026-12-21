@@ -144,7 +144,7 @@ The package manager is **{{ pm }}**.
 {%- if 'cloudflare' in sk and dkcutter.useCloudflare %}{% set skillLines = (skillLines.push("`workers-best-practices`, `wrangler`: Cloudflare Workers"), skillLines) %}{% endif %}
 {%- if 'reactBestPractices' in sk %}{% set skillLines = (skillLines.push("`vercel-react-best-practices`, `vercel-composition-patterns`: React performance and composition"), skillLines) %}{% endif %}
 {%- if 'webDesignGuidelines' in sk %}{% set skillLines = (skillLines.push("`web-design-guidelines`: UI and accessibility review"), skillLines) %}{% endif %}
-{%- if 'webQuality' in sk %}{% set skillLines = (skillLines.push("`accessibility`, `core-web-vitals`, `seo`: web quality audits"), skillLines) %}{% endif %}
+{%- if 'webQuality' in sk %}{% set skillLines = (skillLines.push("`web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `seo`, `best-practices`: web quality audits"), skillLines) %}{% endif %}
 {%- if 'frontendDesign' in sk %}{% set skillLines = (skillLines.push("`frontend-design`: interface design"), skillLines) %}{% endif %}
 {%- if 'agentBrowser' in sk %}{% set skillLines = (skillLines.push("`agent-browser`: browser automation, to check changes in the running app. It needs the CLI installed globally: `npm i -g agent-browser && agent-browser install`"), skillLines) %}{% endif %}
 {%- if skillLines | length %}
