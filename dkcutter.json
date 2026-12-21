@@ -204,7 +204,7 @@
       {
         "title": "Better Auth",
         "value": "betterAuth",
-        "description": "Best practices and email & password authentication",
+        "description": "Best practices, security and email & password authentication",
         "disabled": "{{ not (authProvider == 'betterAuth') }}",
         "helpTextForDisabled": "Requires Better Auth",
         "selected": "{{ authProvider == 'betterAuth' }}"
@@ -252,7 +252,7 @@
       {
         "title": "Cloudflare Workers",
         "value": "cloudflare",
-        "description": "Workers best practices and Wrangler",
+        "description": "TanStack Start on Workers, best practices and Wrangler",
         "disabled": "{{ not (deployHost == 'cloudflare') }}",
         "helpTextForDisabled": "Requires Cloudflare",
         "selected": "{{ deployHost == 'cloudflare' }}"

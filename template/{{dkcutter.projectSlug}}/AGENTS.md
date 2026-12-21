@@ -135,13 +135,13 @@ The package manager is **{{ pm }}**.
 
 {%- set sk = dkcutter.agentSkills %}
 {%- set skillLines = [] %}
-{%- if 'betterAuth' in sk and dkcutter.authProvider == "betterAuth" %}{% set skillLines = (skillLines.push("`better-auth-best-practices`, `email-and-password-best-practices`: Better Auth"), skillLines) %}{% endif %}
+{%- if 'betterAuth' in sk and dkcutter.authProvider == "betterAuth" %}{% set skillLines = (skillLines.push("`better-auth-best-practices`, `better-auth-security-best-practices`, `email-and-password-best-practices`: Better Auth"), skillLines) %}{% endif %}
 {%- if 'clerk' in sk and dkcutter.authProvider == "clerk" %}{% set skillLines = (skillLines.push("`clerk-tanstack-patterns`: Clerk"), skillLines) %}{% endif %}
 {%- if 'prisma' in sk and dkcutter.usePrisma %}{% set skillLines = (skillLines.push("`prisma-client-api`, `prisma-cli`: Prisma"), skillLines) %}{% endif %}
 {%- if 'shadcn' in sk and dkcutter.useShadcn %}{% set skillLines = (skillLines.push("`shadcn`: shadcn/ui"), skillLines) %}{% endif %}
 {%- if 'sentry' in sk and dkcutter.useSentry %}{% set skillLines = (skillLines.push("`sentry-instrument`: Sentry"), skillLines) %}{% endif %}
 {%- if 'triggerDev' in sk and dkcutter.useTriggerDev %}{% set skillLines = (skillLines.push("`trigger-tasks`: Trigger.dev"), skillLines) %}{% endif %}
-{%- if 'cloudflare' in sk and dkcutter.useCloudflare %}{% set skillLines = (skillLines.push("`workers-best-practices`, `wrangler`: Cloudflare Workers"), skillLines) %}{% endif %}
+{%- if 'cloudflare' in sk and dkcutter.useCloudflare %}{% set skillLines = (skillLines.push("`frameworks-on-cloudflare`, `workers-best-practices`, `wrangler`: Cloudflare Workers"), skillLines) %}{% endif %}
 {%- if 'reactBestPractices' in sk %}{% set skillLines = (skillLines.push("`vercel-react-best-practices`, `vercel-composition-patterns`: React performance and composition"), skillLines) %}{% endif %}
 {%- if 'webDesignGuidelines' in sk %}{% set skillLines = (skillLines.push("`web-design-guidelines`: UI and accessibility review"), skillLines) %}{% endif %}
 {%- if 'webQuality' in sk %}{% set skillLines = (skillLines.push("`web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `seo`, `best-practices`: web quality audits"), skillLines) %}{% endif %}

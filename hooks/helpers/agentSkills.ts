@@ -39,6 +39,7 @@ export const AGENT_SKILLS: Record<AgentSkill, AgentSkillDefinition> = {
         source: "better-auth/skills",
         skills: [
           "better-auth-best-practices",
+          "better-auth-security-best-practices",
           "email-and-password-best-practices",
         ],
       },
@@ -75,7 +76,11 @@ export const AGENT_SKILLS: Record<AgentSkill, AgentSkillDefinition> = {
     sources: [
       {
         source: "cloudflare/skills",
-        skills: ["workers-best-practices", "wrangler"],
+        skills: [
+          "frameworks-on-cloudflare",
+          "workers-best-practices",
+          "wrangler",
+        ],
       },
     ],
     isAvailable: (ctx) => ctx.useCloudflare,
