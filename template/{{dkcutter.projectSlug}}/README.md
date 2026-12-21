@@ -283,6 +283,16 @@ This project is configured to deploy to Vercel out-of-the-box:
 Server functions and API routes will automatically be deployed as Vercel Serverless Functions.
 {%- endif %}
 
+## 🤖 Coding Agents
+
+`AGENTS.md` (imported by `CLAUDE.md`) guides coding agents in this project. The TanStack libraries also ship [Agent Skills](https://agentskills.io) in their npm packages. To let agents load them with [TanStack Intent](https://tanstack.com/intent/latest), run this once in an interactive terminal:
+
+```bash
+{{ {'npm': 'npx', 'pnpm': 'pnpm dlx', 'yarn': 'yarn dlx', 'bun': 'bunx'}[dkcutter.pkgManager] }} @tanstack/intent@latest install
+```
+
+It asks which packages may provide skills, saves the choice in `package.json` and adds the loading instructions to `AGENTS.md`.
+
 ## 📚 Learn More
 
 You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
