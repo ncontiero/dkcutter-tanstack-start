@@ -297,6 +297,11 @@
         "title": "Agent Browser",
         "value": "agentBrowser",
         "description": "Browser automation to test the app (requires the agent-browser CLI)"
+      },
+      {
+        "title": "Writing for agents",
+        "value": "writingForAgents",
+        "description": "Writing and editing AGENTS.md, CLAUDE.md and skills (Matt Pocock)"
       }
     ],
     "choicesType": "multiselect",

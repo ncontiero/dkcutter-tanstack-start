@@ -18,7 +18,8 @@ export type AgentSkill =
   | "webDesignGuidelines"
   | "webQuality"
   | "frontendDesign"
-  | "agentBrowser";
+  | "agentBrowser"
+  | "writingForAgents";
 export type AutomatedDepsUpdater = "none" | "renovate" | "dependabot";
 export type DeployHost = "none" | "cloudflare" | "netlify" | "nitro" | "vercel";
 

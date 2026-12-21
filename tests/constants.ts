@@ -44,7 +44,8 @@ export const SUPPORTED_COMBINATIONS = [
   {
     orm: "prisma",
     additionalTools: "shadcn",
-    agentSkills: "prisma,shadcn,reactBestPractices,agentBrowser",
+    agentSkills:
+      "prisma,shadcn,reactBestPractices,agentBrowser,writingForAgents",
   },
   {
     authProvider: "betterAuth",

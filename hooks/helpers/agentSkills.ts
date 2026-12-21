@@ -140,6 +140,9 @@ export const AGENT_SKILLS: Record<AgentSkill, AgentSkillDefinition> = {
       { source: "vercel-labs/agent-browser", skills: ["agent-browser"] },
     ],
   },
+  writingForAgents: {
+    sources: [{ source: "mattpocock/skills", skills: ["writing-for-agents"] }],
+  },
 };
 
 /**
