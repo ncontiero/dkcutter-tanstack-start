@@ -1,4 +1,23 @@
 minimumReleaseAge: 4320
+minimumReleaseAgeExcludePrune: true
+
+# Fail when a package loses the trust evidence (trusted publisher, provenance) of earlier releases
+trustPolicy: no-downgrade
+{%- if dkcutter.useNetlify or dkcutter.usePrisma or dkcutter.useTriggerDev %}
+trustPolicyExclude:
+{%- if dkcutter.useNetlify %}
+  - "@netlify/serverless-functions-api"
+{%- endif %}
+{%- if dkcutter.useTriggerDev %}
+  - chokidar@4.0.3
+{%- endif %}
+{%- if dkcutter.usePrisma %}
+  - prisma
+{%- endif %}
+{%- endif %}
+trustPolicyExcludePrune: true
+
+shellEmulator: true
 
 allowBuilds:
 {%- if dkcutter.authProvider == "clerk" %}
