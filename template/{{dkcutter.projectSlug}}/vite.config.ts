@@ -61,7 +61,12 @@ const config = defineConfig({
 {%- endif %}
     tailwindcss(),
 {%- if dkcutter.useCloudflare %}
+{%- if dkcutter.useServerComponents %}
+    // Bundles the `rsc` environment into the Worker.
+    cloudflare({ viteEnvironment: { childEnvironments: ["rsc"] } }),
+{%- else %}
     cloudflare(),
+{%- endif %}
 {%- endif %}
 {%- if dkcutter.useServerComponents %}
     tanstackStart({
