@@ -18,7 +18,7 @@ Change the source, then regenerate:
 
 - `src/routeTree.gen.ts`, from `src/routes/`: `{{ pm }} run generate-routes` (the dev server also does it). `routeTreeFileFooter` in `tsr.config.json` mirrors the footer Start adds{% if not (dkcutter.authProvider == "clerk" or dkcutter.useSentry) %}: update it if you add `src/start.ts`{% endif %}.
 {%- if dkcutter.usePrisma %}
-- `src/lib/generated/`, from `prisma/schema.prisma`: `{{ pm }} run db:generate`.
+- `src/lib/generated/`, from `prisma/schema.prisma`: `{{ pm }} run db:generate`.{% if dkcutter.useCloudflare %} `prisma` only runs on Workers: outside them (seed{% if dkcutter.useTriggerDev %}, Trigger.dev tasks{% endif %}), use `prisma-node`.{% endif %}
 {%- endif %}
 {%- if dkcutter.useParaglideJs %}
 - `src/paraglide/`, from `messages/`: `{{ pm }} run paraglide:compile`.
