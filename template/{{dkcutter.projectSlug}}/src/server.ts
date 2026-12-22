@@ -9,7 +9,14 @@ import {
   wrapFetchWithSentry,
 } from "@sentry/tanstackstart-react";
 {% endif -%}
+{% if dkcutter.useSentry -%}
+import handler, {
+  type ServerEntry,
+  createServerEntry,
+} from "@tanstack/react-start/server-entry";
+{%- else -%}
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
+{%- endif %}
 {%- if dkcutter.useParaglideJs %}
 import { paraglideMiddleware } from "./paraglide/server.js";
 {%- endif %}
@@ -30,7 +37,7 @@ const sentryDsn = import.meta.env.VITE_SENTRY_DSN;
 {%- if dkcutter.useSentry %}
 export default createServerEntry(
   wrapFetchWithSentry({
-    {{ "async " if dkcutter.useEslintWithType }}fetch(request: Request) {
+    {{ "async " if dkcutter.useEslintWithType }}fetch(request, opts?: Parameters<ServerEntry["fetch"]>[1]) {
       // Forward the events the browser sends through the tunnel (`tunnel: true`) to Sentry.
       const tunnelResponse = sentryDsn
         ? handleTunnelRequestIfMatched(request, { allowedDsns: [sentryDsn] })
@@ -38,17 +45,17 @@ export default createServerEntry(
       if (tunnelResponse) return tunnelResponse;
 
 {%- if dkcutter.useParaglideJs %}
-      return paraglideMiddleware(request, {{ "async " if dkcutter.useEslintWithType }}() => handler.fetch(request));
+      return paraglideMiddleware(request, {{ "async " if dkcutter.useEslintWithType }}() => handler.fetch(request, opts));
 {%- else %}
-      return handler.fetch(request);
+      return handler.fetch(request, opts);
 {%- endif %}
     },
   }),
 );
 {%- elif dkcutter.useParaglideJs %}
 export default createServerEntry({
-  {{ "async " if dkcutter.useEslintWithType }}fetch(req: Request) {
-    return paraglideMiddleware(req, {{ "async " if dkcutter.useEslintWithType }}() => handler.fetch(req));
+  {{ "async " if dkcutter.useEslintWithType }}fetch(request, opts) {
+    return paraglideMiddleware(request, {{ "async " if dkcutter.useEslintWithType }}() => handler.fetch(request, opts));
   },
 });
 {%- endif %}
