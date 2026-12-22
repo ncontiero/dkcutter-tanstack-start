@@ -4,9 +4,9 @@ import { x } from "tinyexec";
 
 const pkgManagersDefaultVersions: Record<PackageManager, string> = {
   npm: "npm@12.2.3",
-  pnpm: "pnpm@12.21.0",
-  yarn: "yarn@4.18.1",
-  bun: "bun@1.4.5",
+  pnpm: "pnpm@12.30.1",
+  yarn: "yarn@4.19.0",
+  bun: "bun@1.5.0",
 };
 
 export async function getPkgManagerVersion(packageManager: PackageManager) {
