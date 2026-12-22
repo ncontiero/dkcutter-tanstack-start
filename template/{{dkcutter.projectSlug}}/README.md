@@ -239,6 +239,16 @@ The Worker only receives the variables declared under `worker.env` in `cloudflar
 Later deploys keep them. `VITE_` variables are inlined by the build, so set them where it runs.
 
 KV, D1, R2, and Durable Object bindings are also declared under `worker.env`. See <https://developers.cloudflare.com/cf/projects/cloudflare-config/>.
+{%- if dkcutter.useDatabase %}
+
+### Database Connections
+
+A Worker can't share connections between requests, so each query or transaction opens its own, without a limit. In production, use a pooler such as [Hyperdrive](https://developers.cloudflare.com/hyperdrive/) so a traffic spike doesn't exhaust your database:
+
+- Follow its [getting started guide](https://developers.cloudflare.com/hyperdrive/get-started/) to create it and declare its binding. The client is in `{{ 'src/lib/prisma.ts' if dkcutter.usePrisma else 'src/lib/db/index.ts' }}`: read the connection string inside a request, not in the global scope.
+- [Disable its cache](https://developers.cloudflare.com/hyperdrive/concepts/query-caching/) for data that must be fresh, such as sessions.
+- Set the [local connection string](https://developers.cloudflare.com/hyperdrive/configuration/local-development/) in `.env.local`. The `db:*` scripts keep using `DATABASE_URL`.
+{%- endif %}
 {%- elif dkcutter.deployHost == "netlify" %}
 
 ## 🚀 Deploy to Netlify
