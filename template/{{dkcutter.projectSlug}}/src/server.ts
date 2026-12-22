@@ -45,7 +45,8 @@ export default createServerEntry(
       if (tunnelResponse) return tunnelResponse;
 
 {%- if dkcutter.useParaglideJs %}
-      return paraglideMiddleware(request, {{ "async " if dkcutter.useEslintWithType }}() => handler.fetch(request, opts));
+      const resolve = {{ "async " if dkcutter.useEslintWithType }}() => handler.fetch(request, opts);
+      return paraglideMiddleware(request, resolve);
 {%- else %}
       return handler.fetch(request, opts);
 {%- endif %}
@@ -55,7 +56,8 @@ export default createServerEntry(
 {%- elif dkcutter.useParaglideJs %}
 export default createServerEntry({
   {{ "async " if dkcutter.useEslintWithType }}fetch(request, opts) {
-    return paraglideMiddleware(request, {{ "async " if dkcutter.useEslintWithType }}() => handler.fetch(request, opts));
+    const resolve = {{ "async " if dkcutter.useEslintWithType }}() => handler.fetch(request, opts);
+    return paraglideMiddleware(request, resolve);
   },
 });
 {%- endif %}
