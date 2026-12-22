@@ -7,10 +7,10 @@ A [DKCutter](https://dkcutter.ncontiero.com/) template (cookiecutter-style) that
 `bun run check` (lint + typecheck) covers only the root, `hooks/` and `tests/`. Files in `template/` aren't valid code until rendered, so only generating projects verifies them:
 
 - `bun run test`: generates and lints every combination in `tests/constants.ts` (about 3 minutes). While iterating, filter by option: `bunx vitest run -t "authprovider-clerk"` (names are `key-value_key-value`, lowercased, commas as `_`).
-- `bun run test:typecheck`: also installs, typechecks and, for Better Auth, builds each project. Slow: filter it with `-t` too. It's the only check of the template's types, so run it for the combinations whose TypeScript you changed.
+- `bun run test:typecheck`: also installs and typechecks each project and, for the ones with authentication, builds it and checks that the build leaves `routeTree.gen.ts` as `generate-routes` wrote it. Slow: filter it with `-t` too. It's the only check of the template's types, so run it for the combinations whose TypeScript you changed.
 - `bun run generate -o <existing folder> --orm prisma -y`: generates one project, to read the rendered output. Every key in `dkcutter.json` is a flag.
 
-A change is done when `check` passes and so do the tests of every combination it affects. CI runs both, with the tests on Ubuntu, Windows and macOS: build paths in hooks with `node:path`. The tests install with Bun, so only CI's `install` job covers the pnpm and npm allow lists (`allowBuilds`, `trustPolicyExclude`, `allowScripts`).
+A change is done when `check` passes and so do the tests of every combination it affects. CI runs both (`test:typecheck` only for two combinations), with the tests on Ubuntu, Windows and macOS: build paths in hooks with `node:path`. The tests install with Bun, so only CI's `install` job covers the pnpm and npm allow lists (`allowBuilds`, `trustPolicyExclude`, `allowScripts`).
 
 Commits follow Conventional Commits, checked by commitlint.
 

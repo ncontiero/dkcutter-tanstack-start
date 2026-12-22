@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { emptyDir, remove } from "dkcutter/utils";
 import { x } from "tinyexec";
@@ -49,7 +50,7 @@ function runProjectTest(combination: Combination) {
   );
   it.concurrent(
     testName,
-    async ({ supportedOptions }) => {
+    async ({ expect, supportedOptions }) => {
       const target = resolve(TEST_OUTPUT, slug);
 
       // Generate the project
@@ -82,12 +83,22 @@ function runProjectTest(combination: Combination) {
           throwOnError: true,
         });
 
-        if (slug.includes("betterauth")) {
-          // Build
+        // Build the projects with authentication, except with Sentry, whose build uploads source maps
+        if ("authProvider" in combination && !slug.includes("sentry")) {
+          const routeTreePath = resolve(target, "src", "routeTree.gen.ts");
+          const generatedRouteTree = await readFile(routeTreePath, "utf-8");
+
           await x("bun", ["run", "build"], {
             nodeOptions: { cwd: target },
             throwOnError: true,
           });
+
+          // `routeTreeFileFooter` (`tsr.config.json`) copies the footer Start's Vite plugin writes.
+          // Clerk's projects have a `src/start.ts`, which changes it, and Better Auth's don't.
+          expect(
+            await readFile(routeTreePath, "utf-8"),
+            "`generate-routes` and the build must write the same route tree",
+          ).toBe(generatedRouteTree);
         }
 
         // Check types
