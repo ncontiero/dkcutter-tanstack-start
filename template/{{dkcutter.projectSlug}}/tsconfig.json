@@ -28,7 +28,8 @@
 
     // Output and Interoperability
     "noEmit": true,
-    "verbatimModuleSyntax": true,
+    // Not `verbatimModuleSyntax`: it can leak server code into the client bundle
+    "isolatedModules": true,
     "skipLibCheck": true,
   },
   "include": ["**/*.ts", "**/*.tsx"]
