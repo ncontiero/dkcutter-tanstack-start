@@ -7,7 +7,7 @@ interface UpdatePackageJsonProps {
     ReturnType<typeof getPackageInfo>
   >["packageJson"]["scripts"];
   keys?: string[];
-  modifyKey?: Record<string, string>;
+  modifyKey?: Record<string, unknown>;
   projectDir: string;
 }
 

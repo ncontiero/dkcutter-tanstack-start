@@ -110,6 +110,25 @@ async function main() {
   switch (CTX.pkgManager) {
     case "npm":
       FILES_TO_REMOVE.push(yarnFiles, pnpmFiles, bunFiles);
+      // `.npmrc` sets `strict-allow-scripts`: a dependency with install scripts that isn't listed
+      // here fails the install. Keep it in sync with `allowBuilds` in `pnpm-workspace.yaml`.
+      await updatePackageJson({
+        projectDir,
+        modifyKey: {
+          allowScripts: {
+            ...(CTX.useTriggerDev && { "@depot/cli": true }),
+            ...(CTX.usePrisma && { "@prisma/engines": true }),
+            ...((CTX.useTriggerDev ||
+              CTX.useDatabase ||
+              CTX.useCloudflare ||
+              CTX.useNetlify) && { esbuild: true }),
+            // macOS only: its package already ships the compiled binary.
+            fsevents: false,
+            ...(CTX.usePrisma && { prisma: true }),
+            ...(CTX.useCloudflare && { workerd: true }),
+          },
+        },
+      });
       break;
     case "bun":
       FILES_TO_REMOVE.push(npmrcFiles, yarnFiles, pnpmFiles);
