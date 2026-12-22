@@ -1,3 +1,7 @@
+// Commands that run a package's binary: `pkgExec` an installed one, `pkgDlx` one it downloads.
+// {{ dkcutter.add("pkgExec", "{{ {'npm': 'npx', 'pnpm': 'pnpm exec', 'yarn': 'yarn', 'bun': 'bunx'}[dkcutter.pkgManager] }}") }}
+// {{ dkcutter.add("pkgDlx", "{{ {'npm': 'npx', 'pnpm': 'pnpm dlx', 'yarn': 'yarn dlx', 'bun': 'bunx'}[dkcutter.pkgManager] }}") }}
+
 // And this add values in context for ease in conditions.
 // {{ dkcutter.add("useHusky", "{{ 'husky' in dkcutter.additionalTools }}") }}
 // {{ dkcutter.add("useLintStaged", "{{ 'lintStaged' in dkcutter.additionalTools }}") }}

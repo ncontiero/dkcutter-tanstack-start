@@ -1,12 +1,9 @@
-{%- set pm = dkcutter.pkgManager -%}
-{%- set exec = {'npm': 'npx', 'pnpm': 'pnpm exec', 'yarn': 'yarn', 'bun': 'bunx'}[pm] -%}
-{%- set dlx = {'npm': 'npx', 'pnpm': 'pnpm dlx', 'yarn': 'yarn dlx', 'bun': 'bunx'}[pm] -%}
 {%- set hasAgentSkills = (dkcutter.agentSkills | string) not in ["", "none"] -%}
 # AGENTS.md
 
-[TanStack Start](https://tanstack.com/start/latest) app: React 19, file-based routes in `src/routes/`, Tailwind CSS v4. Package manager: **{{ pm }}**.
+[TanStack Start](https://tanstack.com/start/latest) app: React 19, file-based routes in `src/routes/`, Tailwind CSS v4. Package manager: **{{ dkcutter.pkgManager }}**.
 
-A change is done when `{{ pm }} run check` (lint + typecheck) passes. `{{ pm }} run lint:fix` fixes formatting and import order.
+A change is done when `{{ dkcutter.pkgManager }} run check` (lint + typecheck) passes. `{{ dkcutter.pkgManager }} run lint:fix` fixes formatting and import order.
 {%- if dkcutter.deployHost != "none" %}
 
 Before deploying to {{ {'cloudflare': 'Cloudflare Workers', 'netlify': 'Netlify', 'nitro': 'a Node-compatible host with Nitro', 'vercel': 'Vercel'}[dkcutter.deployHost] }}, read the deploy section of `README.md`.
@@ -16,18 +13,18 @@ Before deploying to {{ {'cloudflare': 'Cloudflare Workers', 'netlify': 'Netlify'
 
 Change the source, then regenerate:
 
-- `src/routeTree.gen.ts`, from `src/routes/`: `{{ pm }} run generate-routes` (the dev server also does it). `routeTreeFileFooter` in `tsr.config.json` mirrors the footer Start adds{% if not (dkcutter.authProvider == "clerk" or dkcutter.useSentry) %}: update it if you add `src/start.ts`{% endif %}.
+- `src/routeTree.gen.ts`, from `src/routes/`: `{{ dkcutter.pkgManager }} run generate-routes` (the dev server also does it). `routeTreeFileFooter` in `tsr.config.json` mirrors the footer Start adds{% if not (dkcutter.authProvider == "clerk" or dkcutter.useSentry) %}: update it if you add `src/start.ts`{% endif %}.
 {%- if dkcutter.usePrisma %}
-- `src/lib/generated/`, from `prisma/schema.prisma`: `{{ pm }} run db:generate`.{% if dkcutter.useCloudflare %} `prisma` only runs on Workers: outside them (seed{% if dkcutter.useTriggerDev %}, Trigger.dev tasks{% endif %}), use `prisma-node`.{% endif %}
+- `src/lib/generated/`, from `prisma/schema.prisma`: `{{ dkcutter.pkgManager }} run db:generate`.{% if dkcutter.useCloudflare %} `prisma` only runs on Workers: outside them (seed{% if dkcutter.useTriggerDev %}, Trigger.dev tasks{% endif %}), use `prisma-node`.{% endif %}
 {%- endif %}
 {%- if dkcutter.useParaglideJs %}
-- `src/paraglide/`, from `messages/`: `{{ pm }} run paraglide:compile`.
+- `src/paraglide/`, from `messages/`: `{{ dkcutter.pkgManager }} run paraglide:compile`.
 {%- endif %}
 {%- if dkcutter.useCloudflare %}
-- `.cloudflare/types/`, from `cloudflare.config.ts`: `{{ pm }} run cf-typegen` (the dev server and the build also do it).
+- `.cloudflare/types/`, from `cloudflare.config.ts`: `{{ dkcutter.pkgManager }} run cf-typegen` (the dev server and the build also do it).
 {%- endif %}
 {%- if hasAgentSkills %}
-- `.agents/skills/` (linked into `.claude/skills/`), from the repositories in `skills-lock.json`: `{{ dlx }} skills update`. Add skills with `{{ dlx }} skills add <owner/repo>`.
+- `.agents/skills/` (linked into `.claude/skills/`), from the repositories in `skills-lock.json`: `{{ dkcutter.pkgDlx }} skills update`. Add skills with `{{ dkcutter.pkgDlx }} skills add <owner/repo>`.
 {%- endif %}
 {%- if dkcutter.authProvider == "clerk" or dkcutter.useSentry or dkcutter.useParaglideJs %}
 
@@ -49,7 +46,7 @@ Change the source, then regenerate:
 - Write Tailwind classes directly in `className`: the class lint rules and IntelliSense only see them there.
 - Add environment variables to both `src/env.ts` and `.env.example`, and read them from `env`. Browser variables need the `VITE_` prefix. Values go in `.env.local`, which stays out of git.{% if dkcutter.useCloudflare %} Declare the server ones in `cloudflare.config.ts` too (`worker.env`): the Worker doesn't receive the others.{% endif %}
 {%- if dkcutter.useShadcn %}
-- Add shadcn/ui components with `{{ exec }} shadcn add <component>`, then run `{{ pm }} run lint:fix`. They're built on [Base UI](https://base-ui.com/), whose API differs from Radix (`render` instead of `asChild`).
+- Add shadcn/ui components with `{{ dkcutter.pkgExec }} shadcn add <component>`, then run `{{ dkcutter.pkgManager }} run lint:fix`. They're built on [Base UI](https://base-ui.com/), whose API differs from Radix (`render` instead of `asChild`).
 {%- endif %}
 {%- if dkcutter.useReactHookForm %}
 - Build forms with `useForm`, `zodResolver` and a Zod schema.
@@ -68,15 +65,15 @@ Change the source, then regenerate:
 ## Database
 
 {% if dkcutter.usePrisma -%}
-To change the schema, edit `prisma/schema.prisma` and run `{{ pm }} run db:migrate`, which creates the migration and applies it.
+To change the schema, edit `prisma/schema.prisma` and run `{{ dkcutter.pkgManager }} run db:migrate`, which creates the migration and applies it.
 {%- else -%}
-To change the schema, edit `src/lib/db/schema.ts`, run `{{ pm }} run db:generate` to create the migration and `{{ pm }} run db:migrate` to apply it. Write the keys in camelCase: `casing` stores the columns in snake_case.
+To change the schema, edit `src/lib/db/schema.ts`, run `{{ dkcutter.pkgManager }} run db:generate` to create the migration and `{{ dkcutter.pkgManager }} run db:migrate` to apply it. Write the keys in camelCase: `casing` stores the columns in snake_case.
 {%- endif %}
 {%- if dkcutter.authProvider == "betterAuth" %}
 
 When adding a Better Auth plugin, add its tables to the schema too, with `uuid` ids like the existing ones (`advanced.database.generateId: "uuid"`).
-{%- if dkcutter.usePrisma %} `{{ dlx }} auth@latest generate` adds them to `prisma/schema.prisma`, keeping the existing models. Then change the id default it writes, `dbgenerated("pg_catalog.gen_random_uuid()")`, to `dbgenerated("gen_random_uuid()")`: Postgres drops the prefix, so Prisma would otherwise see a schema difference on every migration.
-{%- else %} `{{ dlx }} auth@latest generate --output <new file>` writes them, replacing the whole target: use a new file and copy the new tables into `src/lib/db/schema.ts`.
+{%- if dkcutter.usePrisma %} `{{ dkcutter.pkgDlx }} auth@latest generate` adds them to `prisma/schema.prisma`, keeping the existing models. Then change the id default it writes, `dbgenerated("pg_catalog.gen_random_uuid()")`, to `dbgenerated("gen_random_uuid()")`: Postgres drops the prefix, so Prisma would otherwise see a schema difference on every migration.
+{%- else %} `{{ dkcutter.pkgDlx }} auth@latest generate --output <new file>` writes them, replacing the whole target: use a new file and copy the new tables into `src/lib/db/schema.ts`.
 {%- endif %}
 {%- endif %}
 {%- endif %}

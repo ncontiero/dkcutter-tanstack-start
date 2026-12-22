@@ -226,14 +226,14 @@ Loaders simplify your data fetching logic dramatically. Check out more informati
 
 This project uses the Cloudflare Vite plugin (configured in `vite.config.ts`), `cloudflare.config.ts` and the [`cf` CLI](https://developers.cloudflare.com/cf/):
 
-1. Authenticate: `{{ {'npm': 'npx', 'pnpm': 'pnpm exec', 'yarn': 'yarn', 'bun': 'bunx'}[dkcutter.pkgManager] }} cf auth login`
+1. Authenticate: `{{ dkcutter.pkgExec }} cf auth login`
 2. Build and deploy: `{{ dkcutter.pkgManager }} run deploy`
 
 The Worker only receives the variables declared under `worker.env` in `cloudflare.config.ts`: secrets with `bindings.secret()` and public values with `bindings.text("value")`. A deploy fails while a declared secret has no value, so upload them with the first one. Write the production values to a `.env.secrets` file (ignored by git), then run:
 
 ```bash
 {{ dkcutter.pkgManager }} run build
-{{ {'npm': 'npx', 'pnpm': 'pnpm exec', 'yarn': 'yarn', 'bun': 'bunx'}[dkcutter.pkgManager] }} cf deploy --prebuilt --secrets-file .env.secrets
+{{ dkcutter.pkgExec }} cf deploy --prebuilt --secrets-file .env.secrets
 ```
 
 Later deploys keep them. `VITE_` variables are inlined by the build, so set them where it runs.
@@ -286,7 +286,7 @@ Server functions and API routes will automatically be deployed as Vercel Serverl
 `AGENTS.md` (imported by `CLAUDE.md`) guides coding agents in this project. The TanStack libraries also ship [Agent Skills](https://agentskills.io) in their npm packages. To let agents load them with [TanStack Intent](https://tanstack.com/intent/latest), run this once in an interactive terminal:
 
 ```bash
-{{ {'npm': 'npx', 'pnpm': 'pnpm dlx', 'yarn': 'yarn dlx', 'bun': 'bunx'}[dkcutter.pkgManager] }} @tanstack/intent@latest install
+{{ dkcutter.pkgDlx }} @tanstack/intent@latest install
 ```
 
 It asks which packages may provide skills, saves the choice in `package.json` and adds the loading instructions to `AGENTS.md`.

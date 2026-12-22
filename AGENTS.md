@@ -17,7 +17,7 @@ Commits follow Conventional Commits, checked by commitlint.
 ## How generation works
 
 1. **`dkcutter.json`** defines the prompts. Keys prefixed with `_` are computed values.
-2. **`hooks/preGenProject.ts`** derives the flags templates and hooks read, with `dkcutter.add(...)`. Two are broader than their names: `useNitro` is true for `nitro` and `vercel`, and `useDatabase` for both ORMs.
+2. **`hooks/preGenProject.ts`** derives the flags templates and hooks read, with `dkcutter.add(...)`. Two are broader than their names: `useNitro` is true for `nitro` and `vercel`, and `useDatabase` for both ORMs. It also adds `pkgExec` and `pkgDlx`, the package manager's commands to run a package: use them instead of a condition on `pkgManager`.
 3. **`template/{{dkcutter.projectSlug}}/`** is rendered with Nunjucks. It's a **superset**: `package.json` lists every dependency and script, and the files of every feature exist.
 4. **`hooks/postGenProject.ts`** prunes the superset inside the generated project. For each disabled feature it fills `REMOVE_DEPS`, `REMOVE_DEV_DEPS` and `FILES_TO_REMOVE`, and it deletes or composes `SCRIPTS` (Prisma, Sentry, Paraglide and Trigger.dev wrap `build`, `dev` or `postinstall`).
 
