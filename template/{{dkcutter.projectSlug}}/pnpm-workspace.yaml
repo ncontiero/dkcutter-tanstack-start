@@ -1,14 +1,16 @@
+minimumReleaseAge: 4320
+
 allowBuilds:
-{%- if dkcutter.useTriggerDev %}
-  "@depot/cli": true
-{%- endif %}
 {%- if dkcutter.authProvider == "clerk" %}
   "@clerk/shared": true
+{%- endif %}
+{%- if dkcutter.useTriggerDev %}
+  "@depot/cli": true
 {%- endif %}
 {%- if dkcutter.usePrisma %}
   "@prisma/engines": true
 {%- endif %}
-{%- if dkcutter.useTriggerDev or dkcutter.useDatabase %}
+{%- if dkcutter.useTriggerDev or dkcutter.useDatabase or dkcutter.useCloudflare or dkcutter.useNetlify %}
   esbuild: true
 {%- endif %}
 {%- if dkcutter.usePrisma %}
@@ -18,5 +20,6 @@ allowBuilds:
   protobufjs: true
 {%- endif %}
   unrs-resolver: true
-
-minimumReleaseAge: 4320
+{%- if dkcutter.useCloudflare %}
+  workerd: true
+{%- endif %}
