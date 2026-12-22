@@ -16,7 +16,7 @@ Before deploying to {{ {'cloudflare': 'Cloudflare Workers', 'netlify': 'Netlify'
 
 Change the source, then regenerate:
 
-- `src/routeTree.gen.ts`, from `src/routes/`: `{{ pm }} run generate-routes` (the dev server also does it).
+- `src/routeTree.gen.ts`, from `src/routes/`: `{{ pm }} run generate-routes` (the dev server also does it). `routeTreeFileFooter` in `tsr.config.json` mirrors the footer Start adds{% if not (dkcutter.authProvider == "clerk" or dkcutter.useSentry) %}: update it if you add `src/start.ts`{% endif %}.
 {%- if dkcutter.usePrisma %}
 - `src/lib/generated/`, from `prisma/schema.prisma`: `{{ pm }} run db:generate`.
 {%- endif %}
