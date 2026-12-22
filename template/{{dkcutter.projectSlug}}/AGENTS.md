@@ -24,7 +24,7 @@ Change the source, then regenerate:
 - `src/paraglide/`, from `messages/`: `{{ pm }} run paraglide:compile`.
 {%- endif %}
 {%- if dkcutter.useCloudflare %}
-- `worker-configuration.d.ts`, from `wrangler.jsonc`: `{{ pm }} run cf-typegen`.
+- `.cloudflare/types/`, from `cloudflare.config.ts`: `{{ pm }} run cf-typegen` (the dev server and the build also do it).
 {%- endif %}
 {%- if hasAgentSkills %}
 - `.agents/skills/` (linked into `.claude/skills/`), from the repositories in `skills-lock.json`: `{{ dlx }} skills update`. Add skills with `{{ dlx }} skills add <owner/repo>`.
@@ -47,7 +47,7 @@ Change the source, then regenerate:
 
 - Import from `src/` with the `@/` alias.
 - Write Tailwind classes directly in `className`: the class lint rules and IntelliSense only see them there.
-- Add environment variables to both `src/env.ts` and `.env.example`, and read them from `env`. Browser variables need the `VITE_` prefix. Values go in `.env.local`, which stays out of git.
+- Add environment variables to both `src/env.ts` and `.env.example`, and read them from `env`. Browser variables need the `VITE_` prefix. Values go in `.env.local`, which stays out of git.{% if dkcutter.useCloudflare %} Declare the server ones in `cloudflare.config.ts` too (`worker.env`): the Worker doesn't receive the others.{% endif %}
 {%- if dkcutter.useShadcn %}
 - Add shadcn/ui components with `{{ exec }} shadcn add <component>`, then run `{{ pm }} run lint:fix`. They're built on [Base UI](https://base-ui.com/), whose API differs from Radix (`render` instead of `asChild`).
 {%- endif %}

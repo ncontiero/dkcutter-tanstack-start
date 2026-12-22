@@ -14,17 +14,6 @@ export default ncontiero({
     "!project.inlang/settings.json",
     "src/paraglide/**",
     "src/routeTree.gen.ts",
-{%- if dkcutter.useCloudflare %}
-    "worker-configuration.d.ts",
-{%- endif %}
-  ],
-{%- elif dkcutter.useCloudflare %}
-  ignores: [
-    // Agent skills, installed and updated with the `skills` CLI
-    ".agents/**",
-    ".claude/**",
-    "src/routeTree.gen.ts",
-    "worker-configuration.d.ts",
   ],
 {%- else %}
   // `.agents` and `.claude`: agent skills, installed and updated with the `skills` CLI

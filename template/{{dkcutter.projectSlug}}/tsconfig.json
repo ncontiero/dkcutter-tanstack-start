@@ -32,5 +32,5 @@
     "isolatedModules": true,
     "skipLibCheck": true,
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["**/*.ts", "**/*.tsx"{% if dkcutter.useCloudflare %}, ".cloudflare/types/**/*.ts"{% endif %}]
 }

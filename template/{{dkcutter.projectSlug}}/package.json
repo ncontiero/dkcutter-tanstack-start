@@ -11,10 +11,10 @@
     "dev": "{{ 'bun --bun ' if dkcutter.useBunRuntime }}vite dev --port 3000",
     "build": "{{ 'bun --bun ' if dkcutter.useBunRuntime }}vite build",
     "preview": "{{ 'bun --bun ' if dkcutter.useBunRuntime }}vite preview",
-    "deploy": "{{ dkcutter.pkgManager }} run build && wrangler deploy",
+    "deploy": "{{ dkcutter.pkgManager }} run build && cf deploy --prebuilt",
     "start": "{{ 'bun run' if dkcutter.useBunRuntime else 'node' }} .output/server/index.mjs",
     "generate-routes": "tsr generate",
-    "cf-typegen": "wrangler types",
+    "cf-typegen": "cf workers types",
     "trigger:dev": "trigger dev",
     "trigger:deploy": "trigger deploy",
     "db:generate": "dotenv -e .env.local -- prisma generate",
@@ -64,7 +64,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.3",
+    "@cloudflare/vite-plugin": "2.2.0",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@inlang/paraglide-js": "3.5.1",
@@ -87,6 +87,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "@vitejs/plugin-rsc": "0.5.41",
     "babel-plugin-react-compiler": "1.0.0",
+    "cf": "1.2.0",
     "concurrently": "10.1.0",
     "cross-env": "10.1.0",
     "dotenv-cli": "11.1.0",
@@ -103,8 +104,7 @@
     "tsx": "4.23.16",
     "tw-animate-css": "1.5.0",
     "typescript": "6.0.3",
-    "vite": "8.4.4",
-    "wrangler": "4.176.0"
+    "vite": "8.4.4"
   },
   "engines": {
     "node": ">=26"

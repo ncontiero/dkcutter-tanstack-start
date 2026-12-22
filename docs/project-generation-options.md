@@ -58,7 +58,7 @@ This page describes all the template options that will be prompted by the [DKCut
   - [Nitro (agnostic)](https://nitro.build): Generic Nitro adapter (deploy to any Node-compatible host).
   - [Vercel](https://vercel.com/): Deploy to Vercel (Serverless Functions and Edge Middleware).
 
-- **Use Bun Runtime**: Indicates whether the project should use [Bun](https://bun.sh/) as the server runtime (only prompted if Bun is the chosen package manager).
+- **Use Bun Runtime**: Indicates whether the project should use [Bun](https://bun.sh/) as the server runtime (only prompted if Bun is the chosen package manager, and not for Cloudflare, whose config only loads on Node.js).
 
 - **Agent Skills**: Indicates which [Agent Skills](https://agentskills.io) to install with the [`skills`](https://skills.sh) CLI after generation, in `.agents/skills/` (linked into `.claude/skills/`) and pinned in `skills-lock.json`. They're downloaded from each project's repository; a failed download only prints the command to run later.
   - For the selected tools (each one is only available with its tool): Better Auth, Clerk, Prisma, shadcn/ui, Sentry, Trigger.dev, Cloudflare Workers, [Netlify](https://github.com/netlify/context-and-tools), Vercel ([CLI](https://github.com/vercel/vercel) and [deploys](https://github.com/vercel-labs/agent-skills)).

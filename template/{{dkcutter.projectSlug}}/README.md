@@ -221,14 +221,21 @@ Loaders simplify your data fetching logic dramatically. Check out more informati
 
 ## 🚀 Deploy to Cloudflare Workers
 
-This project uses the Cloudflare Vite plugin (configured in `vite.config.ts`) and `wrangler.jsonc`:
+This project uses the Cloudflare Vite plugin (configured in `vite.config.ts`), `cloudflare.config.ts` and the [`cf` CLI](https://developers.cloudflare.com/cf/):
 
-1. Authenticate: `{{ {'npm': 'npx', 'pnpm': 'pnpm exec', 'yarn': 'yarn', 'bun': 'bunx'}[dkcutter.pkgManager] }} wrangler login`
+1. Authenticate: `{{ {'npm': 'npx', 'pnpm': 'pnpm exec', 'yarn': 'yarn', 'bun': 'bunx'}[dkcutter.pkgManager] }} cf auth login`
 2. Build and deploy: `{{ dkcutter.pkgManager }} run deploy`
 
-For production env vars, run `{{ {'npm': 'npx', 'pnpm': 'pnpm exec', 'yarn': 'yarn', 'bun': 'bunx'}[dkcutter.pkgManager] }} wrangler secret put MY_VAR` for each secret listed in `.env.example`. Public (non-secret) vars go in `wrangler.jsonc` under `vars`.
+The Worker only receives the variables declared under `worker.env` in `cloudflare.config.ts`: secrets with `bindings.secret()` and public values with `bindings.text("value")`. A deploy fails while a declared secret has no value, so upload them with the first one. Write the production values to a `.env.secrets` file (ignored by git), then run:
 
-KV, D1, R2, and Durable Object bindings are configured in `wrangler.jsonc` — see <https://developers.cloudflare.com/workers/wrangler/configuration/>.
+```bash
+{{ dkcutter.pkgManager }} run build
+{{ {'npm': 'npx', 'pnpm': 'pnpm exec', 'yarn': 'yarn', 'bun': 'bunx'}[dkcutter.pkgManager] }} cf deploy --prebuilt --secrets-file .env.secrets
+```
+
+Later deploys keep them. `VITE_` variables are inlined by the build, so set them where it runs.
+
+KV, D1, R2, and Durable Object bindings are also declared under `worker.env`. See <https://developers.cloudflare.com/cf/projects/cloudflare-config/>.
 {%- elif dkcutter.deployHost == "netlify" %}
 
 ## 🚀 Deploy to Netlify

@@ -195,7 +195,7 @@
   },
   "useBunRuntime": {
     "value": false,
-    "disabled": "{{ dkcutter.pkgManager != 'bun' }}",
+    "disabled": "{{ dkcutter.pkgManager != 'bun' or deployHost == 'cloudflare' }}",
     "promptMessage": "{{ colors.cyan('Bun') }} detected. Use it as the {{ colors.yellow('Server Runtime') }} for {{ colors.blue(projectName) }}?"
   },
   "agentSkills": {
@@ -252,7 +252,7 @@
       {
         "title": "Cloudflare Workers",
         "value": "cloudflare",
-        "description": "TanStack Start on Workers, best practices and Wrangler",
+        "description": "TanStack Start on Workers, best practices and the cf CLI",
         "disabled": "{{ not (deployHost == 'cloudflare') }}",
         "helpTextForDisabled": "Requires Cloudflare",
         "selected": "{{ deployHost == 'cloudflare' }}"

@@ -147,7 +147,8 @@ vite.config.ts.timestamp-*
 .nitro
 .vercel
 .netlify
-.wrangler
+.cloudflare
+.dev.vars*
 
 {%- if dkcutter.usePrisma %}
 

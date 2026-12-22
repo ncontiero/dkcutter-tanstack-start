@@ -118,10 +118,9 @@ async function main() {
           allowScripts: {
             ...(CTX.useTriggerDev && { "@depot/cli": true }),
             ...(CTX.usePrisma && { "@prisma/engines": true }),
-            ...((CTX.useTriggerDev ||
-              CTX.useDatabase ||
-              CTX.useCloudflare ||
-              CTX.useNetlify) && { esbuild: true }),
+            ...((CTX.useTriggerDev || CTX.useDatabase || CTX.useNetlify) && {
+              esbuild: true,
+            }),
             // macOS only: its package already ships the compiled binary.
             fsevents: false,
             ...(CTX.usePrisma && { prisma: true }),
@@ -416,8 +415,8 @@ async function main() {
   }
 
   const removeCloudflare = () => {
-    REMOVE_DEV_DEPS.push("@cloudflare/vite-plugin", "wrangler");
-    FILES_TO_REMOVE.push(path.join(projectDir, "wrangler.jsonc"));
+    REMOVE_DEV_DEPS.push("@cloudflare/vite-plugin", "cf");
+    FILES_TO_REMOVE.push(path.join(projectDir, "cloudflare.config.ts"));
     delete SCRIPTS.deploy;
     delete SCRIPTS["cf-typegen"];
   };

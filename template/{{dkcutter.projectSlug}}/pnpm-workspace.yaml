@@ -29,7 +29,7 @@ allowBuilds:
 {%- if dkcutter.usePrisma %}
   "@prisma/engines": true
 {%- endif %}
-{%- if dkcutter.useTriggerDev or dkcutter.useDatabase or dkcutter.useCloudflare or dkcutter.useNetlify %}
+{%- if dkcutter.useTriggerDev or dkcutter.useDatabase or dkcutter.useNetlify %}
   esbuild: true
 {%- endif %}
 {%- if dkcutter.usePrisma %}

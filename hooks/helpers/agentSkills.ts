@@ -79,9 +79,9 @@ export const AGENT_SKILLS: Record<AgentSkill, AgentSkillDefinition> = {
       {
         source: "cloudflare/skills",
         skills: [
+          "cf-cli",
           "frameworks-on-cloudflare",
           "workers-best-practices",
-          "wrangler",
         ],
       },
     ],

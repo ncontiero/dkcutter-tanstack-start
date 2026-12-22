@@ -61,7 +61,7 @@ const config = defineConfig({
 {%- endif %}
     tailwindcss(),
 {%- if dkcutter.useCloudflare %}
-    cloudflare({ viteEnvironment: { name: "ssr" } }),
+    cloudflare(),
 {%- endif %}
 {%- if dkcutter.useServerComponents %}
     tanstackStart({
