@@ -6,5 +6,21 @@
     "**/bower_components/**",
     "**/vendor/**",
     "template/**/pnpm-workspace.yaml"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Default package manager versions, and the Yarn version CI installs",
+      "managerFilePatterns": [
+        "/^hooks/utils/getPkgManagerVersion\\.ts$/",
+        "/^\\.github/workflows/ci\\.yml$/"
+      ],
+      "matchStrings": [
+        "\"(?<depName>npm|pnpm|yarn|bun)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\"",
+        "npm install --global (?<depName>@yarnpkg/cli-dist)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "npm",
+      "packageNameTemplate": "{{#if (equals depName 'yarn')}}@yarnpkg/cli-dist{{else}}{{{depName}}}{{/if}}"
+    }
   ]
 }
