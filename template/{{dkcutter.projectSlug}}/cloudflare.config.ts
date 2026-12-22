@@ -4,7 +4,7 @@ import { {% if hasSecrets %}bindings, {% endif %}defineConfig } from "cf/config"
 export default defineConfig({
   worker: {
     name: "{{ dkcutter.projectSlug|replace('@', '')|replace('_', '-') }}",
-    compatibilityDate: "2026-11-03",
+    compatibilityDate: "2026-12-16",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "{{ './src/worker.ts' if dkcutter.useSentry else ('./src/server.ts' if dkcutter.useParaglideJs else '@tanstack/react-start/server-entry') }}",
 {%- if hasSecrets %}
