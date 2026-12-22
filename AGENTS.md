@@ -10,7 +10,7 @@ A [DKCutter](https://dkcutter.ncontiero.com/) template (cookiecutter-style) that
 - `bun run test:typecheck`: also installs and typechecks each project and, for the ones with authentication, builds it and checks that the build leaves `routeTree.gen.ts` as `generate-routes` wrote it. Slow: filter it with `-t` too. It's the only check of the template's types, so run it for the combinations whose TypeScript you changed.
 - `bun run generate -o <existing folder> --orm prisma -y`: generates one project, to read the rendered output. Every key in `dkcutter.json` is a flag.
 
-A change is done when `check` passes and so do the tests of every combination it affects. CI runs both (`test:typecheck` only for three combinations), with the tests on Ubuntu, Windows and macOS: build paths in hooks with `node:path`. The tests install with Bun, so only CI's `install` job covers the pnpm and npm allow lists (`allowBuilds`, `trustPolicyExclude`, `allowScripts`).
+A change is done when `check` passes and so do the tests of every combination it affects. CI runs both (`test:typecheck` only for three combinations), with the tests on Ubuntu, Windows and macOS: build paths in hooks with `node:path`. The tests install with Bun, so only CI's `install` job covers pnpm, npm and Yarn, including the pnpm and npm allow lists (`allowBuilds`, `trustPolicyExclude`, `allowScripts`).
 
 Commits follow Conventional Commits, checked by commitlint.
 

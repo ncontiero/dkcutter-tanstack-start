@@ -71,13 +71,13 @@ jobs:
       - name: Run tests
         run: bun run test:typecheck -t "authprovider-(clerk|betterauth)(_deployhost-cloudflare.*)?_additionaltools-$"
 
-  # The tests only install with Bun. The allow lists for install scripts and the trust policy only
-  # apply to pnpm and npm, so install the combinations that need most of their entries.
+  # The tests only install with Bun, so check the other package managers here. The combinations need
+  # most entries of pnpm's and npm's allow lists (install scripts and trust policy).
   install:
     strategy:
       fail-fast: false
       matrix:
-        pkg-manager: [pnpm, npm]
+        pkg-manager: [pnpm, npm, yarn]
         options:
           - --authProvider clerk --orm prisma --deployHost cloudflare --additionalTools triggerDev,sentry
           - --authProvider betterAuth --orm drizzle --deployHost netlify --additionalTools paraglideJs
@@ -98,6 +98,10 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
+      - name: Setup yarn
+        if: matrix.pkg-manager == 'yarn'
+        # The runner only has Yarn 1.
+        run: npm install --global @yarnpkg/cli-dist@4.19.0
       - name: Install dependencies
         run: bun install
       - name: Generate the project
@@ -113,5 +117,8 @@ jobs:
       - name: Install and check the project
         working-directory: ${{ runner.temp }}/out/app
         run: |
-          ${{ matrix.pkg-manager }} install ${{ matrix.pkg-manager == 'pnpm' && '--no-frozen-lockfile' || '' }}
+          ${{ matrix.pkg-manager }} install $INSTALL_FLAGS
           ${{ matrix.pkg-manager }} run check
+        env:
+          # On CI, pnpm and Yarn refuse to create the lockfile by default.
+          INSTALL_FLAGS: ${{ matrix.pkg-manager == 'pnpm' && '--no-frozen-lockfile' || matrix.pkg-manager == 'yarn' && '--no-immutable' || '' }}
