@@ -1,5 +1,5 @@
-{% if dkcutter.useSentry and dkcutter.deployHost in ["vercel", "netlify"] -%}
-// Serverless functions can't preload it with `--import`, so Sentry is initialized here.
+{% if dkcutter.useSentry and dkcutter.useNetlify -%}
+// Netlify Functions can't preload it with `--import`, so Sentry is initialized here.
 // It must be the first import.
 import "../instrument.server.mjs";
 {% endif -%}

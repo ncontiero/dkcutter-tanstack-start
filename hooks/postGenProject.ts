@@ -226,18 +226,21 @@ async function main() {
   }
 
   if (CTX.useSentry) {
-    // Serverless hosts can't preload `instrument.server.mjs` with `--import`:
-    // Workers initialize Sentry in `src/worker.ts`, Vercel and Netlify import it in `src/server.ts`.
-    const preloadInstrument =
-      !CTX.useCloudflare && !CTX.useNetlify && CTX.deployHost !== "vercel";
+    // Workers initialize Sentry in `src/worker.ts`, and Netlify imports `instrument.server.mjs` in
+    // `src/server.ts`. The other hosts preload it with `--import` in development.
+    const preloadInstrument = !CTX.useCloudflare && !CTX.useNetlify;
     SCRIPTS.build = `dotenv -e .env.local -- ${SCRIPTS.build}`;
     SCRIPTS.dev = `dotenv -e .env.local -- ${preloadInstrument ? 'cross-env NODE_OPTIONS="--import ./instrument.server.mjs" ' : ""}${SCRIPTS.dev}`;
     SCRIPTS.preview = `dotenv -e .env.local -- ${SCRIPTS.preview}`;
-    if (preloadInstrument) {
-      const prodOut = CTX.useNitro ? ".output/server" : "dist";
-      SCRIPTS.build = `${SCRIPTS.build} && shx cp instrument.server.mjs ${prodOut}`;
+    if (!preloadInstrument) {
+      REMOVE_DEV_DEPS.push("cross-env");
+    }
+    // In production, `sentryTanstackStart` bundles the file into Nitro's server, which loads it on
+    // start. Without Nitro, it has to be shipped with the build and preloaded.
+    if (preloadInstrument && !CTX.useNitro) {
+      SCRIPTS.build = `${SCRIPTS.build} && shx cp instrument.server.mjs dist`;
     } else {
-      REMOVE_DEV_DEPS.push("cross-env", "shx");
+      REMOVE_DEV_DEPS.push("shx");
     }
     if (CTX.useCloudflare) {
       FILES_TO_REMOVE.push(path.join(projectDir, "instrument.server.mjs"));

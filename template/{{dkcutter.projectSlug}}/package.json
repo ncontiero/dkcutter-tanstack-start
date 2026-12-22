@@ -12,7 +12,7 @@
     "build": "{{ 'bun --bun ' if dkcutter.useBunRuntime }}vite build",
     "preview": "{{ 'bun --bun ' if dkcutter.useBunRuntime }}vite preview",
     "deploy": "{{ dkcutter.pkgManager }} run build && wrangler deploy",
-    "start": "{{ 'bun run' if dkcutter.useBunRuntime else 'node' }}{{ ' --import ./.output/server/instrument.server.mjs' if dkcutter.useSentry }} .output/server/index.mjs",
+    "start": "{{ 'bun run' if dkcutter.useBunRuntime else 'node' }} .output/server/index.mjs",
     "generate-routes": "tsr generate",
     "cf-typegen": "wrangler types",
     "trigger:dev": "trigger dev",

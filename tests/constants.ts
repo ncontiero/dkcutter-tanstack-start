@@ -37,6 +37,7 @@ export const SUPPORTED_COMBINATIONS = [
   { deployHost: "cloudflare", additionalTools: "paraglideJs" },
   { deployHost: "cloudflare", additionalTools: "sentry" },
   { deployHost: "cloudflare", additionalTools: "sentry,paraglideJs" },
+  { deployHost: "nitro", additionalTools: "sentry" },
   { deployHost: "vercel", additionalTools: "sentry,paraglideJs" },
   { deployHost: "netlify", additionalTools: "sentry" },
   { authProvider: "betterAuth", formLibrary: "reactHookForm" },
