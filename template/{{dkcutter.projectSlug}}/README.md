@@ -62,6 +62,9 @@ To run this application locally:
 
 ```bash
 {{ dkcutter.pkgManager }} install
+{%- if dkcutter.useDockerCompose %}
+docker compose --env-file .env.local up -d
+{%- endif %}
 {{ dkcutter.pkgManager }} run dev
 ```
 
