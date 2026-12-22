@@ -40,6 +40,8 @@ An option is complete when each of these covers it:
 - every package the template's `eslint.config.js` imports or loads;
 - the packages `@ncontiero/eslint-config` detects to enable rules (`react`, `@tanstack/react-router`, `tailwindcss`). Without them, `test` skips those rules silently.
 
+The root and the template install two TypeScript versions: `@typescript/native` (7) provides `tsc`, and `typescript` (6) is the API ESLint needs until typescript-eslint supports 7. Update both places together.
+
 ## Agent skills option
 
 `AGENT_SKILLS` in `hooks/helpers/agentSkills.ts` maps each `agentSkills` choice to the repositories the `skills` CLI installs from.

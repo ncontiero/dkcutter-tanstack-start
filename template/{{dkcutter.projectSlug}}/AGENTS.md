@@ -4,6 +4,8 @@
 [TanStack Start](https://tanstack.com/start/latest) app: React 19, file-based routes in `src/routes/`, Tailwind CSS v4. Package manager: **{{ dkcutter.pkgManager }}**.
 
 A change is done when `{{ dkcutter.pkgManager }} run check` (lint + typecheck) passes. `{{ dkcutter.pkgManager }} run lint:fix` fixes formatting and import order.
+
+Two TypeScript versions are installed: `@typescript/native` is TypeScript 7, which provides `tsc`, and `typescript` is TypeScript 6, whose API ESLint needs until typescript-eslint supports 7.
 {%- if dkcutter.deployHost != "none" %}
 
 Before deploying to {{ {'cloudflare': 'Cloudflare Workers', 'netlify': 'Netlify', 'nitro': 'a Node-compatible host with Nitro', 'vercel': 'Vercel'}[dkcutter.deployHost] }}, read the deploy section of `README.md`.

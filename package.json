@@ -28,6 +28,7 @@
     "@tanstack/eslint-plugin-query": "5.108.9",
     "@tanstack/react-router": "1.171.0",
     "@types/bun": "1.5.0",
+    "@typescript/native": "npm:typescript@7.1.2",
     "ansis": "4.6.0",
     "dkcutter": "7.0.2",
     "eslint": "10.17.0",
@@ -35,7 +36,7 @@
     "lint-staged": "17.7.0",
     "react": "19.3.1",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vitest": "5.1.2"
   },
   "lint-staged": {
