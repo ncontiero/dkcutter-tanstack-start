@@ -16,6 +16,12 @@ import { paraglideMiddleware } from "./paraglide/server.js";
 
 {%- if dkcutter.useSentry %}
 
+declare global {
+  interface ImportMetaEnv {
+    readonly VITE_SENTRY_DSN?: string;
+  }
+}
+
 // Inlined by Vite at build time, so it's available on every deploy target.
 const sentryDsn = import.meta.env.VITE_SENTRY_DSN;
 {%- endif %}
