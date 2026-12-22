@@ -71,8 +71,13 @@ function runProjectTest(combination: Combination) {
           throwOnError: true,
         });
 
-        // Install dependencies
-        await x("bun", ["install"], {
+        // Install dependencies. The project's `postinstall` generates the route tree and other
+        // types, so run it explicitly: a user config with `ignore-scripts` would skip it.
+        await x("bun", ["install", "--ignore-scripts"], {
+          nodeOptions: { cwd: target },
+          throwOnError: true,
+        });
+        await x("bun", ["run", "postinstall"], {
           nodeOptions: { cwd: target },
           throwOnError: true,
         });
