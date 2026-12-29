@@ -19,6 +19,10 @@ trustPolicyExcludePrune: true
 
 shellEmulator: true
 
+permissions:
+  rules: {}
+  unused: prune
+
 allowBuilds:
 {%- if dkcutter.authProvider == "clerk" %}
   "@clerk/shared": true
